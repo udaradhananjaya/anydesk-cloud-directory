@@ -8,12 +8,13 @@ import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot
   3. Enable Google sign-in and create Firestore.
 */
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyDlUfQdKRX63f8fN6N0Lvpe-67epDgzI-s",
+  authDomain: "anydesk-cloud-directory.firebaseapp.com",
+  projectId: "anydesk-cloud-directory",
+  storageBucket: "anydesk-cloud-directory.firebasestorage.app",
+  messagingSenderId: "386059232976",
+  appId: "1:386059232976:web:f04bde7bb2656665e3e0d5",
+  measurementId: "G-ZTSWWJ7WVD"
 };
 
 const configured = !Object.values(firebaseConfig).some(v => v.startsWith("PASTE_"));
