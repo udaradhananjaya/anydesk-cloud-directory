@@ -16,16 +16,15 @@
     <a class="brand" href="./"><span class="brand-mark">J</span><span>Jarvis <span class="muted-brand">Directory</span></span></a>
     <div class="top-actions">
       <a class="back-link" href="./">All directories</a>
-      <button id="signInBtn" class="button button-light">Sign in with Google</button>
       <div id="userMenu" class="user-menu hidden"><span id="userLabel" class="jarvis-user-label"></span><button id="signOutBtn" class="button button-quiet">Sign out</button></div>
     </div>
   </header>
   <main class="shell">
     <section class="hero directory-hero"><div><p class="eyebrow">YOUR SERVICES, WITHIN REACH</p><h1>Jarvis IP Directory</h1><p class="hero-copy">Your home and Tailscale service addresses, together.</p></div></section>
     <section id="signedOutPanel" class="signed-out panel">
-      <div class="empty-icon">☁</div><h2>Sign in to open your services</h2>
-      <p>Use the same Google account as your AnyDesk directory to keep your services synced across devices.</p>
-      <button id="signInMainBtn" class="button button-primary">Continue with Google</button>
+      <div class="empty-icon">☁</div><h2>Opening your services…</h2>
+      <p>Checking your shared sign-in.</p>
+      <a class="button button-light back-link" href="./">Back to directories</a>
     </section>
     <section id="appPanel" class="hidden">
       <div class="toolbar jarvis-toolbar"><h2>Services <span id="serviceCount" class="result-count"></span></h2><button id="addBtn" class="button button-primary" disabled>＋ Add service</button></div>

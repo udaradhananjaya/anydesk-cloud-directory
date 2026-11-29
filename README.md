@@ -21,7 +21,7 @@ No passwords are stored. This is a directory of names and AnyDesk IDs/aliases on
 - [AnyDesk Directory](./anydesk.html) keeps the original AnyDesk interface and data.
 - [Jarvis IP Directory](./jarvis.html) manages service names, home addresses and Tailscale addresses, with Copy and Open buttons for each address.
 
-Both directories use the same Firebase project and Google sign-in. AnyDesk records remain at `users/{uid}/computers`; Jarvis records are stored at `users/{uid}/jarvisServices`. The `_initialized` document in the Jarvis collection marks the one-time addition of the six starting services. Keep this marker so deleted services are not added again. Initialization runs atomically to avoid duplicate starting records across devices.
+Sign in once on the landing page to access both directories. Direct directory links return signed-out visitors to the landing page, then return them to their chosen directory after sign-in. Signing out applies to both directories. Both directories use the same Firebase project and persistent Google sign-in session. AnyDesk records remain at `users/{uid}/computers`; Jarvis records are stored at `users/{uid}/jarvisServices`. The `_initialized` document in the Jarvis collection marks the one-time addition of the six starting services. Keep this marker so deleted services are not added again. Initialization runs atomically to avoid duplicate starting records across devices.
 
 **Upgrading an existing installation:** publish the complete updated [Firestore rules](./firestore.rules) in Firebase Console → Firestore Database → Rules. The original rules only allowed AnyDesk records; Jarvis cannot load or save until the new collection is allowed. The AnyDesk permissions are unchanged.
 
@@ -32,7 +32,7 @@ Jarvis preserves the addresses you enter when displaying and copying them. Open 
 1. Open [Firebase Console](https://console.firebase.google.com/) and create a project.
 2. In **Project settings → General → Your apps**, add a **Web app**.
 3. Copy the Firebase web app configuration.
-4. Set the Firebase web configuration in both `app.js` (AnyDesk) and `firebase-config.js` (Jarvis) if connecting a different Firebase project.
+4. Set the shared Firebase web configuration in `firebase-config.js` if connecting a different Firebase project.
 5. In **Authentication → Sign-in method**, enable **Google**.
 6. In **Authentication → Settings → Authorized domains**, add your GitHub Pages hostname, for example `yourname.github.io`. Also add your custom domain if you use one.
 7. In **Firestore Database**, create a database. Choose a location reasonably close to you.

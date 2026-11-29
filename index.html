@@ -12,14 +12,25 @@
   <link rel="stylesheet" href="./directory.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="./"><img src="./remote-working.svg" width="32" height="32" alt=""><span>Personal <span class="muted-brand">Directories</span></span></a></header>
+  <header class="topbar">
+    <a class="brand" href="./"><img src="./remote-working.svg" width="32" height="32" alt=""><span>Personal <span class="muted-brand">Directories</span></span></a>
+    <div id="userMenu" class="user-menu hidden"><span id="userLabel" class="jarvis-user-label"></span><button id="signOutBtn" class="button button-quiet">Sign out</button></div>
+  </header>
   <main class="shell">
     <section class="hero directory-hero"><div><p class="eyebrow">ONE PLACE FOR YOUR CONNECTIONS</p><h1>Where would you<br><span>like to connect?</span></h1><p class="hero-copy">Choose a directory to get started.</p></div></section>
+    <p id="authLoading" class="jarvis-sync" role="status">Checking sign-in…</p>
+    <p id="authError" class="form-error directory-error hidden" role="alert"></p>
+    <section id="signedOutPanel" class="signed-out panel hidden">
+      <div class="empty-icon">☁</div><h2>One sign-in for both directories</h2>
+      <p>Sign in with Google to access your AnyDesk computers and Jarvis services on all your devices.</p>
+      <button id="signInMainBtn" class="button button-primary">Continue with Google</button>
+    </section>
     <nav class="directory-choices" aria-label="Choose a directory">
       <article class="panel directory-choice"><span class="directory-symbol" aria-hidden="true">↗</span><h2>AnyDesk Directory</h2><p>Find your remote computers, copy their IDs, and connect with AnyDesk.</p><a class="button button-primary" href="./anydesk.html">AnyDesk Directory →</a></article>
       <article class="panel directory-choice"><span class="directory-symbol" aria-hidden="true">▤</span><h2>Jarvis IP Directory</h2><p>Open your services at home or over Tailscale, and keep their addresses in sync.</p><a class="button button-primary" href="./jarvis.html">Jarvis IP Directory →</a></article>
     </nav>
     <footer><span>Personal Directories</span><span>Your computers and services, together</span></footer>
   </main>
+  <script type="module" src="./landing.js"></script>
 </body>
 </html>
