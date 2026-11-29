@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>AnyDesk Cloud Directory</title>
+  <link rel="icon" href="./favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./remote-working.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="AnyDesk Cloud Directory home">
+      <span class="brand-mark">A</span>
+      <span>AnyDesk <span class="muted-brand">Directory</span></span>
+    </a>
+    <div class="top-actions">
+      <span id="syncStatus" class="sync-status"><i></i> Not connected</span>
+      <button id="signInBtn" class="button button-light">Sign in with Google</button>
+      <div id="userMenu" class="user-menu hidden">
+        <span id="userLabel"></span>
+        <button id="signOutBtn" class="button button-quiet">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR REMOTE COMPUTERS, EVERYWHERE</p>
+        <h1>Remote access,<br><span>without the clutter.</span></h1>
+        <p class="hero-copy">A private, searchable directory for all your AnyDesk connections.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="device device-main"><span>⌘</span><b>AnyDesk</b><small>Connected directory</small></div>
+        <div class="device device-small"><span>▣</span></div>
+      </div>
+    </section>
+
+    <section id="signedOutPanel" class="signed-out panel">
+      <div class="empty-icon">☁</div>
+      <h2>Sign in to open your directory</h2>
+      <p>Your computer list is stored securely in your own Firebase account and follows you between devices.</p>
+      <button id="signInMainBtn" class="button button-primary">Continue with Google</button>
+      <p class="small-note">First time here? Complete the Firebase setup in the README before signing in.</p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="stats-row">
+        <div class="stat panel"><span class="stat-label">ALL COMPUTERS</span><strong id="totalCount">0</strong></div>
+        <div class="stat panel"><span class="stat-label">FAVOURITES</span><strong id="favoriteCount">0</strong></div>
+        <div class="stat panel"><span class="stat-label">CATEGORIES</span><strong id="categoryCount">0</strong></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search computers or AnyDesk IDs..." autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+        <button id="addBtn" class="button button-primary"><span>＋</span> Add computer</button>
+      </div>
+
+      <div class="filters">
+        <div id="categoryFilters" class="filter-list"></div>
+        <button id="favoritesFilter" class="filter-chip">☆ Favourites</button>
+        <select id="sortSelect" aria-label="Sort computers">
+          <option value="name">Name A–Z</option>
+          <option value="recent">Recently connected</option>
+          <option value="created">Recently added</option>
+        </select>
+      </div>
+
+      <div class="section-heading">
+        <div><h2 id="listTitle">All computers</h2><p id="listSubtitle">Your saved AnyDesk connections</p></div>
+        <span id="resultCount" class="result-count"></span>
+      </div>
+      <div id="computerGrid" class="computer-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">▧</div><h3>No computers found</h3>
+        <p>Add your first remote computer, or try a different search.</p>
+        <button id="emptyAddBtn" class="button button-primary">Add a computer</button>
+      </div>
+    </section>
+
+    <footer><span>AnyDesk Cloud Directory</span><span>Personal directory · No passwords stored</span></footer>
+  </main>
+
+  <dialog id="computerDialog" class="modal">
+    <form id="computerForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">DIRECTORY ENTRY</p><h2 id="dialogTitle">Add a computer</h2></div><button type="button" id="closeDialog" class="icon-button" aria-label="Close">×</button></div>
+      <input id="editId" type="hidden">
+      <label>Computer name<input id="computerName" required maxlength="80" placeholder="e.g. Home PC"></label>
+      <label>AnyDesk ID or alias<input id="anydeskId" required maxlength="100" placeholder="e.g. 123 456 789"></label>
+      <label>Category
+        <select id="computerCategory">
+          <option>Home</option><option>Office</option><option>Friends</option><option>Servers</option><option>Other</option>
+        </select>
+      </label>
+      <label>Notes <span class="optional">(optional)</span><textarea id="computerNotes" rows="3" maxlength="500" placeholder="Location, purpose, or other helpful details"></textarea></label>
+      <div id="formError" class="form-error hidden"></div>
+      <div class="modal-actions"><button type="button" id="cancelDialog" class="button button-light">Cancel</button><button id="saveBtn" type="submit" class="button button-primary">Save computer</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

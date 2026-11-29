@@ -15,12 +15,24 @@ A responsive, personal AnyDesk contact directory. GitHub Pages hosts the fronten
 
 No passwords are stored. This is a directory of names and AnyDesk IDs/aliases only.
 
+## Directories
+
+- [Home](./index.html) lets you choose a directory.
+- [AnyDesk Directory](./anydesk.html) keeps the original AnyDesk interface and data.
+- [Jarvis IP Directory](./jarvis.html) manages service names, home addresses and Tailscale addresses, with Copy and Open buttons for each address.
+
+Both directories use the same Firebase project and Google sign-in. AnyDesk records remain at `users/{uid}/computers`; Jarvis records are stored at `users/{uid}/jarvisServices`. The `_initialized` document in the Jarvis collection marks the one-time addition of the six starting services. Keep this marker so deleted services are not added again. Initialization runs atomically to avoid duplicate starting records across devices.
+
+**Upgrading an existing installation:** publish the complete updated [Firestore rules](./firestore.rules) in Firebase Console → Firestore Database → Rules. The original rules only allowed AnyDesk records; Jarvis cannot load or save until the new collection is allowed. The AnyDesk permissions are unchanged.
+
+Jarvis preserves the addresses you enter when displaying and copying them. Open uses HTTP by default and HTTPS for ports 9090 (Cockpit) and 9443 (Portainer). Enter an explicit `http://` or `https://` to override this. Plex's `/web` path is preserved. Home addresses require access to your home network; Tailscale addresses require a Tailscale connection.
+
 ## 1. Create Firebase project
 
 1. Open [Firebase Console](https://console.firebase.google.com/) and create a project.
 2. In **Project settings → General → Your apps**, add a **Web app**.
 3. Copy the Firebase web app configuration.
-4. Open `app.js` and replace the six `PASTE_...` values in `firebaseConfig`.
+4. Set the Firebase web configuration in both `app.js` (AnyDesk) and `firebase-config.js` (Jarvis) if connecting a different Firebase project.
 5. In **Authentication → Sign-in method**, enable **Google**.
 6. In **Authentication → Settings → Authorized domains**, add your GitHub Pages hostname, for example `yourname.github.io`. Also add your custom domain if you use one.
 7. In **Firestore Database**, create a database. Choose a location reasonably close to you.

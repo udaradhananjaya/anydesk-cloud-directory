@@ -6,5 +6,10 @@ service cloud.firestore {
       allow read, create, update, delete: if request.auth != null
         && request.auth.uid == userId;
     }
+    // Jarvis services and the one-time initialization marker are private too.
+    match /users/{userId}/jarvisServices/{serviceId} {
+      allow read, create, update, delete: if request.auth != null
+        && request.auth.uid == userId;
+    }
   }
 }
