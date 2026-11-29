@@ -1,7 +1,7 @@
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { auth, db, returnToSignIn, showAccount } from "./firebase-session.js";
-import { initialServices, serviceUrl } from "./jarvis-data.js";
+import { serviceUrl } from "./jarvis-data.js?v=2";
 
 const $ = id => document.getElementById(id);
 let currentUser = null, services = [], unsubscribe = null, generation = 0, ready = false, toastTimer;
@@ -68,7 +68,7 @@ function render() {
   $("tablePanel").classList.toggle("hidden", !services.length);
   $("emptyState").classList.toggle("hidden", !!services.length);
 }
-async function startDirectory(user) {
+function startDirectory(user) {
   const version = ++generation;
   if (unsubscribe) unsubscribe(); unsubscribe = null;
   setReady(false); services = []; $("serviceRows").replaceChildren();
@@ -76,17 +76,6 @@ async function startDirectory(user) {
   $("tablePanel").classList.add("hidden"); $("emptyState").classList.add("hidden");
   $("loadError").classList.add("hidden"); $("syncStatus").textContent = "Syncing…";
   try {
-    // An atomic marker prevents duplicate seeding across devices and preserves deletions.
-    await runTransaction(db, async transaction => {
-      const marker = serviceRef(user.uid, "_initialized");
-      const existing = await transaction.get(marker);
-      if (existing.exists()) return;
-      for (const {id, ...service} of initialServices) {
-        transaction.set(serviceRef(user.uid, id), {...service, createdAt: serverTimestamp(), updatedAt: serverTimestamp()});
-      }
-      transaction.set(marker, {initializedAt: serverTimestamp()});
-    });
-    if (version !== generation) return;
     unsubscribe = onSnapshot(servicesRef(user.uid), {includeMetadataChanges: true}, snapshot => {
       if (version !== generation) return;
       services = snapshot.docs.filter(d => d.id !== "_initialized").map(d => ({...d.data(), id: d.id}));

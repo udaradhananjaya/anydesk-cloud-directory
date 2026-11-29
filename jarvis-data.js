@@ -1,16 +1,3 @@
-export const initialServices = [
-  ["immich", "Immich", "2283"],
-  ["jellyfin", "Jellyfin", "8096"],
-  ["plex", "Plex", "32400/web"],
-  ["qbittorrent", "qBittorrent", "8080"],
-  ["cockpit", "Cockpit", "9090"],
-  ["portainer", "Portainer", "9443"]
-].map(([id, name, port], position) => ({
-  id, name, position,
-  home: `192.168.31.100:${port}`,
-  tailscale: `100.103.55.120:${port}`
-}));
-
 // Keep the displayed/copied address as entered, but use a validated URL to open it.
 export function serviceUrl(value) {
   const address = value.trim();

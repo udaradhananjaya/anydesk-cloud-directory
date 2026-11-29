@@ -50,14 +50,14 @@
       <div class="modal-head"><div><p class="eyebrow">DIRECTORY ENTRY</p><h2 id="dialogTitle">Add service</h2></div><button type="button" id="closeDialog" class="icon-button" aria-label="Close">×</button></div>
       <input id="editId" type="hidden">
       <label>Service name<input id="serviceName" required maxlength="80" placeholder="e.g. Immich"></label>
-      <label>At home<input id="homeAddress" required maxlength="500" placeholder="192.168.31.100:2283" spellcheck="false"></label>
-      <label>Over Tailscale<input id="tailscaleAddress" required maxlength="500" placeholder="100.103.55.120:2283" spellcheck="false"></label>
+      <label>At home<input id="homeAddress" required maxlength="500" placeholder="Home IP address and port" spellcheck="false"></label>
+      <label>Over Tailscale<input id="tailscaleAddress" required maxlength="500" placeholder="Tailscale IP address and port" spellcheck="false"></label>
       <p class="small-note">Include https:// when the service uses HTTPS. Addresses without a scheme open over HTTP, except ports 9090 and 9443, which use HTTPS.</p>
       <div id="formError" class="form-error hidden" role="alert"></div>
       <div class="modal-actions"><button id="cancelDialog" type="button" class="button button-light">Cancel</button><button id="saveBtn" type="submit" class="button button-primary">Save service</button></div>
     </form>
   </dialog>
   <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="./jarvis.js"></script>
+  <script type="module" src="./jarvis.js?v=2"></script>
 </body>
 </html>
