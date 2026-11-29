@@ -10,6 +10,8 @@ onAuthStateChanged(auth, user => {
   $("authLoading").classList.add("hidden");
   $("signedOutPanel").classList.toggle("hidden", !!user);
   $("userMenu").classList.toggle("hidden", !user);
+  $("directoryIntro").classList.toggle("hidden", !user);
+  $("directoryChoices").classList.toggle("hidden", !user);
   if (user) {
     showAccount(user);
     if (next) location.replace(new URL(next, location.href).href);
