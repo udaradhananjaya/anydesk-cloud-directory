@@ -10,13 +10,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./directory.css">
+  <link rel="stylesheet" href="./account.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark">J</span><span>Jarvis <span class="muted-brand">Directory</span></span></a>
     <div class="top-actions">
       <a class="back-link" href="./">All directories</a>
-      <div id="userMenu" class="user-menu hidden"><span id="userLabel" class="jarvis-user-label"></span><button id="signOutBtn" class="button button-quiet">Sign out</button></div>
+      <div id="userMenu" class="user-menu hidden" aria-label="Current account">
+        <div class="account-details"><span class="account-caption">Signed in as</span><span id="userLabel" class="account-name"></span><span id="userEmail" class="account-email"></span></div>
+        <button id="signOutBtn" class="button logout-button" type="button">Log out</button>
+      </div>
     </div>
   </header>
   <main class="shell">

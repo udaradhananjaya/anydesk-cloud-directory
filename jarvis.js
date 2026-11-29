@@ -1,6 +1,6 @@
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { auth, db, returnToSignIn } from "./firebase-session.js";
+import { auth, db, returnToSignIn, showAccount } from "./firebase-session.js";
 import { initialServices, serviceUrl } from "./jarvis-data.js";
 
 const $ = id => document.getElementById(id);
@@ -104,7 +104,7 @@ onAuthStateChanged(auth, user => {
   $("userMenu").classList.toggle("hidden", !user);
   $("serviceDialog").close();
   if (user) {
-    $("userLabel").textContent = user.displayName || user.email || "Signed in";
+    showAccount(user);
     startDirectory(user);
   } else {
     generation++; if (unsubscribe) unsubscribe(); unsubscribe = null;

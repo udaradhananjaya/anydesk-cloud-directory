@@ -1,6 +1,6 @@
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { auth, db, returnToSignIn } from "./firebase-session.js";
+import { auth, db, returnToSignIn, showAccount } from "./firebase-session.js";
 
 const $ = id => document.getElementById(id);
 const els = {
@@ -96,7 +96,7 @@ function startApp() {
     els.appPanel.classList.toggle("hidden", !user);
     els.userMenu.classList.toggle("hidden", !user);
     if (user) {
-      els.userLabel.textContent = user.displayName || user.email || "Signed in";
+      showAccount(user);
       setSync("Syncing…");
       if (unsubscribe) unsubscribe();
       const q = query(collection(db, "users", user.uid, "computers"), orderBy("name"));

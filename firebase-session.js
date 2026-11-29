@@ -8,6 +8,16 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
+export function showAccount(user) {
+  const name = document.getElementById("userLabel");
+  const email = document.getElementById("userEmail");
+  name.textContent = user?.displayName || user?.email || "Signed in";
+  name.title = name.textContent;
+  email.textContent = user?.email || "";
+  email.title = email.textContent;
+  email.hidden = !user?.email || !user?.displayName;
+}
+
 export function returnToSignIn(directory) {
   const home = new URL("./", location.href);
   home.searchParams.set("next", directory);

@@ -1,5 +1,5 @@
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { auth } from "./firebase-session.js";
+import { auth, showAccount } from "./firebase-session.js";
 
 const $ = id => document.getElementById(id);
 const requestedPage = new URLSearchParams(location.search).get("next");
@@ -11,7 +11,7 @@ onAuthStateChanged(auth, user => {
   $("signedOutPanel").classList.toggle("hidden", !!user);
   $("userMenu").classList.toggle("hidden", !user);
   if (user) {
-    $("userLabel").textContent = user.displayName || user.email || "Signed in";
+    showAccount(user);
     if (next) location.replace(new URL(next, location.href).href);
   }
 }, () => showError("Could not check your sign-in. Refresh the page and try again."));
