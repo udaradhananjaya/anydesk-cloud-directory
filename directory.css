@@ -12,6 +12,10 @@
 .service-table { width: 100%; border-collapse: collapse; text-align: left; }
 .service-table caption { text-align: left; padding: 20px; color: var(--muted); font-size: 12px; }
 .service-table th { color: #9ba9be; font-size: 11px; letter-spacing: .5px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.sort-heading { display: inline-flex; align-items: center; gap: 8px; border: 0; padding: 8px 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.sort-heading:hover, th[aria-sort="ascending"] .sort-heading, th[aria-sort="descending"] .sort-heading { color: #ff927e; }
+.sort-heading:focus-visible { outline: 2px solid #ff927e; outline-offset: 4px; border-radius: 3px; }
+.sort-indicator { font-size: 14px; }
 .service-table td { padding: 18px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .service-table tbody tr:last-child td { border-bottom: 0; }
 .service-table td:first-child { font-weight: 700; }

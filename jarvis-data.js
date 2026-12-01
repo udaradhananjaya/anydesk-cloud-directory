@@ -1,3 +1,18 @@
+const directoryCollator = new Intl.Collator(undefined, {numeric: true, sensitivity: "base"});
+
+export function sortServices(services, field, direction = "ascending") {
+  const value = service => {
+    const text = String(service[field] ?? "").trim();
+    return field === "name" ? text : text.replace(/^https?:\/\//i, "");
+  };
+  const multiplier = direction === "descending" ? -1 : 1;
+  return [...services].sort((a, b) => multiplier * (
+    directoryCollator.compare(value(a), value(b)) ||
+    directoryCollator.compare(String(a.name ?? ""), String(b.name ?? "")) ||
+    directoryCollator.compare(String(a.id ?? ""), String(b.id ?? ""))
+  ));
+}
+
 // Keep the displayed/copied address as entered, but use a validated URL to open it.
 export function serviceUrl(value) {
   const address = value.trim();

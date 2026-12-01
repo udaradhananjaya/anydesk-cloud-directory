@@ -19,7 +19,7 @@ No passwords are stored. This is a directory of names and AnyDesk IDs/aliases on
 
 - [Home](./index.html) lets you choose a directory.
 - [AnyDesk Directory](./anydesk.html) keeps the original AnyDesk interface and data.
-- [Jarvis IP Directory](./jarvis.html) manages service names, home addresses and Tailscale addresses, with Copy and Open buttons for each address.
+- [Jarvis IP Directory](./jarvis.html) manages service names, home addresses and Tailscale addresses, with Copy and Open buttons for each address. Click Service, At home or Over Tailscale to sort ascending; click again for descending. Addresses sort naturally by numeric components, and sorting does not change saved records.
 
 Sign in once on the landing page to access both directories. Direct directory links return signed-out visitors to the landing page, then return them to their chosen directory after sign-in. Signing out applies to both directories. Both directories use the same Firebase project and persistent Google sign-in session. AnyDesk records remain at `users/{uid}/computers`; Jarvis records are stored at `users/{uid}/jarvisServices`. New users start with empty directories. Jarvis does not create records automatically; existing services remain private to the account that saved them. Legacy `_initialized` documents are ignored.
 
@@ -64,6 +64,8 @@ The dashboard creates links in the form `anydesk:REMOTE_ID`. The documented URL 
 This app intentionally does not embed or store unattended-access passwords. Do not put passwords in URLs or in this directory.
 
 ## Local testing
+
+Run the Jarvis sorting tests with `node --test tests/jarvis-sort.test.mjs`.
 
 Because this uses JavaScript modules, serve the folder over HTTP rather than opening `index.html` as a `file://` URL. For example, with Python installed:
 

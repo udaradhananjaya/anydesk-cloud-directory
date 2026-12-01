@@ -1,10 +1,11 @@
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { auth, db, returnToSignIn, showAccount } from "./firebase-session.js";
-import { serviceUrl } from "./jarvis-data.js?v=2";
+import { serviceUrl, sortServices } from "./jarvis-data.js?v=3";
 
 const $ = id => document.getElementById(id);
 let currentUser = null, services = [], unsubscribe = null, generation = 0, ready = false, toastTimer;
+let sortField = null, sortDirection = "ascending";
 const servicesRef = uid => collection(db, "users", uid, "jarvisServices");
 const serviceRef = (uid, id) => doc(db, "users", uid, "jarvisServices", id);
 
@@ -34,8 +35,16 @@ function actionButton(label, action, id, field) {
   return button;
 }
 function render() {
+  for (const button of document.querySelectorAll("[data-sort]")) {
+    const active = button.dataset.sort === sortField;
+    button.closest("th").setAttribute("aria-sort", active ? sortDirection : "none");
+    button.querySelector(".sort-indicator").textContent = active ? (sortDirection === "ascending" ? "↑" : "↓") : "↕";
+    const nextDirection = active && sortDirection === "ascending" ? "descending" : "ascending";
+    button.setAttribute("aria-label", `${button.dataset.label}: sort ${nextDirection}`);
+  }
   const rows = $("serviceRows"); rows.replaceChildren();
-  for (const service of services) {
+  const shown = sortField ? sortServices(services, sortField, sortDirection) : services;
+  for (const service of shown) {
     const row = document.createElement("tr");
     const name = document.createElement("td"); name.textContent = service.name; row.append(name);
     for (const [field, label] of [["home", "At home"], ["tailscale", "Over Tailscale"]]) {
@@ -67,6 +76,13 @@ function render() {
   $("serviceCount").textContent = `(${services.length})`;
   $("tablePanel").classList.toggle("hidden", !services.length);
   $("emptyState").classList.toggle("hidden", !!services.length);
+}
+for (const button of document.querySelectorAll("[data-sort]")) {
+  button.addEventListener("click", () => {
+    sortDirection = sortField === button.dataset.sort && sortDirection === "ascending" ? "descending" : "ascending";
+    sortField = button.dataset.sort;
+    render();
+  });
 }
 function startDirectory(user) {
   const version = ++generation;
